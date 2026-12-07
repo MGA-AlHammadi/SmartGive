@@ -249,6 +249,10 @@ const updateDonationByOwner = async (req, res) => {
             return res.status(404).json({ message: 'Spende nicht gefunden oder kein Zugriff' });
         }
 
+        if (donation.status === 'rejected') {
+            return res.status(403).json({ message: 'Abgelehnte Spendenangebote können nicht mehr bearbeitet werden' });
+        }
+
         // Validierung der Menge, falls sie geändert wird und ein Bedarf verknüpft ist
         if (donation.ngo_need_id && req.body.quantity) {
             const need = await needService.getNeedById(donation.ngo_need_id);

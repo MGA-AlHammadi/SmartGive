@@ -1,8 +1,8 @@
 const db = require("../config/db");
 
 /**
- * Statische Definition der Benutzerfelder für SELECT-Abfragen.
- * Dies reduziert die Komplexität und verbessert die Performance.
+ * Statische Definition der Benutzerfelder fÃ¼r SELECT-Abfragen.
+ * Dies reduziert die KomplexitÃ¤t und verbessert die Performance.
  */
 const USER_SELECT_FIELDS = `
     id,

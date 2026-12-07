@@ -795,7 +795,9 @@ const Home = () => {
                     {donation.status}
                   </span>
                   <div className="flex gap-2">
-                    <button onClick={() => startEditDonation(donation)} className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition-colors">Bearbeiten</button>
+                    {donation.status !== 'rejected' && (
+                      <button onClick={() => startEditDonation(donation)} className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition-colors">Bearbeiten</button>
+                    )}
                     <button onClick={() => handleDeleteDonation(donation.id)} className="text-xs px-3 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 font-semibold transition-colors">Löschen</button>
                   </div>
                 </div>
